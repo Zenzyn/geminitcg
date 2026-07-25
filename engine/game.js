@@ -187,6 +187,11 @@ function user_undo(game_name) {
     return { success: true };
 } // enforce correct player on socket layer
 
+function delete_game_entry(game_name) {
+    if (!server.has(game_name)) return { success: false, error: "attempted to delete a non-existent game"};
+    server.delete(game_name);
+}
+
 module.exports = {
     create_game_entry,
     initialize_game,
@@ -194,5 +199,6 @@ module.exports = {
     state_after_draw,
     state_after_end_turn,
     user_play,
-    user_undo
+    user_undo,
+    delete_game_entry
 };

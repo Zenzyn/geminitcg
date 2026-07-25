@@ -40,15 +40,15 @@ const cards = require('./cards');
 
 const server = new Map();
 
-function create_game_entry(requested_game_name) {
-    if (typeof requested_game_name !== "string") {
-        return { success: false, error: "attempted to create a game with a game name that is not a string"};
+function create_game_entry(room_id) {
+    if (typeof room_id !== "string") {
+        return { success: false, error: "attempted to create a game with a room_id that is not a string"};
     }
-    if (!server.has(requested_game_name)) {
-        server.set(requested_game_name, structuredClone(empty_table));
+    if (!server.has(room_id)) {
+        server.set(room_id, structuredClone(empty_table));
         return { success: true };
     }
-    else return { success: false, error: "attempted to create a game with a game name that already exists"};
+    else return { success: false, error: "attempted to create a game with a room_id that already exists"};
 }
 
 function initialize_game(game_name, player_one_list_to_instantiate, player_two_list_to_instantiate) {
